@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Moodify — Spotify by Mood</title>
+    <link rel="stylesheet" href="/static/css/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Moodify</h1>
+      {% if logged_in %}
+        <a href="/logout">Logout</a>
+      {% else %}
+        <a href="/login">Login with Spotify</a>
+      {% endif %}
+    </header>
+
+    <main>
+      <p>Select a mood:</p>
+      <div id="mood-grid">
+        <button class="mood" data-mood="Happy" aria-label="Happy">😊</button>
+        <button class="mood" data-mood="Calm" aria-label="Calm">😌</button>
+        <button class="mood" data-mood="Energetic" aria-label="Energetic">😃</button>
+        <button class="mood" data-mood="Sad" aria-label="Sad">😢</button>
+        <button class="mood" data-mood="Romantic" aria-label="Romantic">😍</button>
+        <button class="mood" data-mood="Focused" aria-label="Focused">🤓</button>
+        <button class="mood" data-mood="Chill" aria-label="Chill">😎</button>
+      </div>
+
+      <section id="player">
+        <div id="player-status">Player not initialized.</div>
+        <div id="now-playing"></div>
+        <div id="player-controls">
+          <button id="play-pause">Play/Pause</button>
+        </div>
+        <div id="embed-area"></div>
+      </section>
+    </main>
+
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/player.js"></script>
+  </body>
+</html>
